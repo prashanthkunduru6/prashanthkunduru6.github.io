@@ -30,7 +30,7 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;padding:14px max
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-child{width:100%}}
 </style>
 <header class="hero" id="top">
-<nav aria-label="Main"><a href="#top">Prashanth Kunduru</a><a href="#match">Match</a><a href="#systems">Systems</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#top">Prashanth Kunduru</a><a href="#heal">Hardest project</a><a href="#match">Match</a><a href="#systems">Systems</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <div class="top"><h1>Prashanth Reddy Kunduru</h1>
 <div><p>Senior Data Engineer in Austin, Texas. I have spent 10+ years building batch and streaming pipelines at Apple, Amazon, JPMorganChase and Allstate. Today I also build the tools that let AI agents work with data.</p>
 <div class="cta"><a class="btn fill" href="#match">Check my fit for your role</a><a class="btn" href="#contact">Get in touch</a></div></div></div>
@@ -39,6 +39,22 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;padding:14px max
 <div class="nums"><div><b id="n0">0</b><span>events delivered</span></div><div><b id="n1">0</b><span>stored once</span></div><div><b id="n2">0</b><span>repeats dropped</span></div><div><b id="n3">0</b><span>quarantined</span></div></div>
 <p class="hint">Try to break it. This is a simulation of my streaming project below, running in your browser with made-up events.</p>
 </header>
+
+<style>
+.hl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,4vw,60px);margin-top:36px;align-items:start}
+#heal .row button{font-size:15px;min-height:44px;padding:8px 16px;border-color:#5a63d8}#heal .row button[aria-pressed=true]{background:#fff;color:var(--night)}
+#hd{display:flex;gap:clamp(3px,.8vw,10px);height:240px;align-items:end;margin-top:30px;border-bottom:1px solid #4a52a8}#hd div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;position:relative}#hd i{display:block;background:#8d97ff;border-radius:5px 5px 0 0;transition:height .5s,background .3s}#hd .x i{background:#ff8167}#hd b{position:absolute;top:0;right:calc(100% + 6px);font-size:15px;color:#ff9d88;white-space:nowrap}
+.dl{display:flex;justify-content:space-between;font-size:14px;color:#b9bfec;margin-top:6px}
+#ht{display:flex;gap:2px;margin-top:24px}#ht i{flex:1;height:26px;background:#2d3384;border-radius:2px;transition:background .25s,transform .25s}#ht .ok{background:#fff}#ht .no{background:#ff8167}#ht .hit{background:#ff8167;transform:scaleY(1.5)}
+#hs>b{display:block;font:750 clamp(38px,5vw,64px)/1 Archivo,system-ui,sans-serif;font-stretch:118%;font-variant-numeric:tabular-nums}#hs>span{display:block;color:#b9bfec;margin:6px 0 18px}#hs p{font-size:18px;min-height:9.6em}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:44px}.pf b{display:block;font-size:clamp(28px,3.4vw,44px);font-stretch:118%;line-height:1.1}.pf span{font-size:15px;color:#b9bfec}
+@media(max-width:820px){.hl{grid-template-columns:minmax(0,1fr)}.pf{grid-template-columns:repeat(2,minmax(0,1fr))}#hd{height:180px}#hs p{min-height:0}}
+</style>
+<section class="band night" id="heal"><div class="in"><h2>My hardest project: data that repairs itself</h2><p class="lead">One bad batch can spread into every report. Finding it, taking it out and rebuilding what it touched can take a team days. I built a lakehouse that does it on its own. Follow one repair.</p>
+<div class="hl"><div><div class="row" id="hb"></div><div id="hd" role="img"></div><div class="dl"><span>Mar 1</span><span>revenue per day</span><span>Mar 12</span></div><div id="ht" role="img" aria-label="74 saved snapshots, one for each load"></div><div class="dl"><span>first load</span><span>74 saved snapshots</span><span>last load</span></div></div>
+<div id="hs"><b id="hv"></b><span>total revenue</span><p id="hp" aria-live="polite"></p><div class="row" style="margin-top:18px"><a class="btn" style="background:#fff;color:var(--night)" href="https://github.com/prashanthkunduru6/data-engineering-projects/tree/main/self-healing-lakehouse">Read the code on GitHub</a></div></div></div>
+<div class="pf"><div><b>232</b><span>crash points tested, with the same correct reports each time</span></div><div><b>8</b><span>writers at once, no row lost or stored twice</span></div><div><b>23 of 60</b><span>report pieces rebuilt, the rest were still right</span></div><div><b>0</b><span>rows deleted, bad rows wait in quarantine</span></div></div>
+<p style="margin-top:28px;font-size:15px;color:#b9bfec">A personal project on made-up card payments. Every number here comes from a real run of the code. Built with Python, DuckDB, Parquet and sqlglot.</p></div></section>
 
 <style>
 .mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,4vw,60px);margin-top:36px}.mt label{font-weight:650;display:block;margin-bottom:8px}.mt .row{margin-top:12px}.mt .row button{min-height:44px;font-size:15px;padding:8px 16px}
@@ -67,7 +83,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:650;color:var(--link)
 .log{list-style:none;margin:0;padding:0}.log li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.log .f{color:var(--hot);font-weight:650}
 @media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="projects"><div class="in"><h2>Projects with code you can read</h2><p class="lead">Personal projects on made-up data, each taking on a problem from real data platforms. 37 tests, all passing. <a href="https://github.com/prashanthkunduru6/data-engineering-projects">See all the code on GitHub</a>.</p>
+<section class="band" id="projects"><div class="in"><h2>Projects with code you can read</h2><p class="lead">Personal projects on made-up data, each taking on a problem from real data platforms. 55 tests, all passing. <a href="https://github.com/prashanthkunduru6/data-engineering-projects">See all the code on GitHub</a>.</p>
 <div class="pj">
 <article><h3>An AI agent that cannot do damage</h3><p>Companies want AI agents to answer questions from their data, but worry about leaks and deletions. This server sits between the two. Here an agent asks a sample online store for four things. Tap one.</p><div class="viz"><div class="ask" id="ask"></div><p id="why" aria-live="polite"></p></div>
 <details><summary>Show the code</summary><pre><code>for t in self.tables:
@@ -156,6 +172,15 @@ $('ask').innerHTML=Q.map(q=>`<button class="${q[3]?'':'no'}" data-r="${q[1]}">${
 
 const a1=[101967,96901,104268,102291,98286,100099,101565,94130,106602,108060,98738,98359,96638,100911,97443,2493742],a2=[91634,246970,257935,243534,252766,240170,255943,251885,404031,96690,244523,250859,409486,393536,253140,106898];
 $('skew').innerHTML=[['Before',a1],['After',a2]].map(([n,a])=>{const m=Math.max(...a);return `<div><div class="bars" role="img" aria-label="${n}: biggest pile ${fmt(m)} rows">${a.map(v=>`<i class="${v===m?'h':''}" style="height:${v/2493742*100}%"></i>`).join('')}</div><b>${fmt(m)}</b><span>biggest pile, ${n.toLowerCase()}</span></div>`}).join('');
+
+// self-healing lakehouse, numbers recorded from a real run
+const F0=[20128.7,19779.48,19151.14,19199.12,19549.07,19893.04,19318.93,19788.13,20191.4,20434.8,18709.2,20132.69],F1=[20128.7,19779.48,19151.14,19199.12,19549.07,30113.8,334863.74,20061.3,23053.31,20434.8,18709.2,20132.69],F2=[20128.7,19779.48,19151.14,19199.12,19549.07,19789.8,16131.61,19788.13,20191.4,20434.8,18709.2,20132.69];
+const L=[[36,0],[55,1],[46,1],[41,1],[39,1],[38,1],[37,0]];
+const HE=[['Healthy',F0,'Twelve days of card payments, loaded in small batches. Each load saves a snapshot of every table.'],['Broken',F1,'One supplier starts sending cents instead of dollars, and another batch arrives twice with new ids. March 7 looks 17 times too big.'],['Search',F1,''],['Repair',F2,'The search also finds the repeated batch. 160 rows move to quarantine, 23 of 60 report pieces are rebuilt, and everything is checked again. Readers switch to the good version in one step.'],['Restore',F0,'The cents are turned back into dollars and that batch returns. Revenue is right again to the cent.']];
+$('hb').innerHTML=HE.map((h,i)=>`<button>${i+1}. ${h[0]}</button>`).join('');$('hd').innerHTML=F0.map(()=>'<div><i></i></div>').join('');$('ht').innerHTML='<i></i>'.repeat(74);
+let ht;const heal=i=>{clearTimeout(ht);press($('hb'),i);const d=HE[i][1],t=[...$('ht').children];$('hv').textContent=Math.round(d.reduce((a,b)=>a+b)).toLocaleString('en-US');$('hp').textContent=HE[i][2];
+$('hd').setAttribute('aria-label',`Revenue per day. March 7 is ${fmt(Math.round(d[6]))}.`);[...$('hd').children].forEach((c,j)=>{const x=d[j]>F0[j]*1.05;c.className=x?'x':'';c.firstChild.style.height=Math.min(d[j]/40000,1)*100+'%';c.querySelector('b')?.remove();if(d[j]>40000)c.insertAdjacentHTML('beforeend',`<b>${fmt(Math.round(d[j]))}, off the chart</b>`)});
+t.forEach(x=>x.className='');if(i!==2)return;const go=n=>{for(let k=0;k<n;k++)t[L[k][0]].className=L[k][1]?'no':'ok';if(n<L.length){$('hp').textContent=`Look ${n+1} of 7. It opens an old snapshot in the middle and asks: was the data already wrong here?`;ht=setTimeout(()=>go(n+1),650)}else{t[38].className='hit';$('hp').textContent='Found it. Seven looks across 74 snapshots lead to one batch of 80 rows. White snapshots were still right, orange ones were already wrong.'}};go(still?L.length:0)};pick($('hb'),heal);heal(1);
 
 // SQL console
 const Z=[['Where did you use Kafka?',"SELECT company, title, start_year\nFROM jobs JOIN used USING (company)\nWHERE skill = 'Kafka'\nORDER BY start_year DESC"],['Your most used skills',"SELECT skill, count(*) AS companies\nFROM used GROUP BY skill\nORDER BY companies DESC, skill LIMIT 6"],['What did you migrate?',"SELECT company, system, built_with\nFROM systems\nWHERE system LIKE '% to %'"],['AI experience?',"SELECT skill, company\nFROM skills JOIN used USING (skill)\nWHERE area = 'AI'"]];
